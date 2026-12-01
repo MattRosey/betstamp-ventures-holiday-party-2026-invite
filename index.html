@@ -50,6 +50,7 @@
     --ink: #17140f;          /* engraving ink */
     --champagne: #c8ab72;    /* the one metal */
     --champagne-hi: #f3e2b8; /* light catching it */
+    --ink-gold: #8a6a2e;     /* champagne, darkened to read on ivory */
     --smoke: #9b958a;        /* secondary text */
     --hair: rgba(200, 171, 114, 0.38);
     --hair-soft: rgba(241, 235, 223, 0.12);
@@ -155,29 +156,35 @@
   .card {
     position: relative; color: var(--ink); text-align: center;
     max-width: 560px; margin: 0 auto;
-    padding: clamp(40px, 9vw, 68px) clamp(22px, 7vw, 60px);
     background: radial-gradient(120% 90% at 30% 10%, #f6f1e7 0%, var(--ivory) 55%, #e6dfd0 100%);
     box-shadow: 0 0 0 1px rgba(200,171,114,.55), 0 40px 90px rgba(0,0,0,.65), 0 6px 18px rgba(0,0,0,.4);
   }
   .card::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(23,20,15,.55); pointer-events: none; }
   .card::after { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(23,20,15,.18); pointer-events: none; }
-  .card p { text-wrap: balance; }
-  .card .bv { font-size: 24px; color: var(--ink); }
-  .card .req { font-family: var(--didone); font-style: italic; font-size: clamp(18px, 4.6vw, 22px); line-height: 1.4; margin: 18px 0 0; }
-  .card .at { font-family: var(--didone); font-style: italic; font-size: 16px; margin: 18px 0 0; color: #4a4338; }
+  .card p { margin: 0; text-wrap: balance; }
+
+  /* letterhead: the mark alone, ruled off like engraved stationery */
+  .card .lh { margin: 0 clamp(28px, 7vw, 44px); padding: clamp(34px, 8vw, 44px) 0 clamp(18px, 4vw, 22px); border-bottom: 1px solid rgba(23,20,15,.3); }
+  .card .lh .bv { font-size: clamp(19px, 5vw, 22px); color: var(--ink); }
+
+  .card .cbody { padding: clamp(28px, 7vw, 40px) clamp(28px, 7vw, 44px) clamp(36px, 8vw, 48px); }
+  .card .req { font-family: var(--didone); font-style: italic; font-size: clamp(17px, 4.4vw, 20px); line-height: 1.4; color: #4a4338; }
+  .card .occasion { margin-top: 14px; color: var(--ink-gold); font-weight: 500; letter-spacing: .34em; font-size: 11px; }
   .card h2 {
     font-family: var(--didone); font-weight: 500; text-transform: uppercase;
-    font-size: clamp(34px, 9.6vw, 54px); letter-spacing: .08em; line-height: 1; margin: 10px 0 0;
+    font-size: clamp(38px, 10.4vw, 50px); letter-spacing: .07em; white-space: nowrap; line-height: 1; margin: 12px 0 0;
   }
-  .rule { width: 64px; height: 1px; background: var(--ink); opacity: .5; margin: 26px auto; }
-  .card .when { font-family: var(--didone); font-size: clamp(18px, 4.6vw, 21px); line-height: 1.5; margin: 0; }
-  .card .when + .when { margin-top: 4px; }
-  .card .where { margin: 14px 0 0; font-size: 14.5px; font-weight: 400; color: #3b352c; }
-  .card .caps { color: var(--ink); font-weight: 500; letter-spacing: .3em; font-size: 11.5px; }
-  .card .dress { margin: 0; }
-  .card .plus { font-family: var(--didone); font-style: italic; font-size: 16px; margin: 10px 0 0; color: #4a4338; }
 
-  .card .open { font-family: var(--didone); font-style: italic; font-size: 16px; margin: 14px 0 0; color: #4a4338; }
+  /* the facts: label | value rows, the same pattern as The Evening */
+  .facts { margin: 30px 0 0; padding: 0; text-align: left; border-top: 1px solid rgba(23,20,15,.16); }
+  .facts > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 18px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid rgba(23,20,15,.16); }
+  .facts dt { text-align: right; color: var(--ink-gold); font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .26em; font-size: 10.5px; }
+  .facts dd { margin: 0; font-family: var(--didone); font-size: clamp(18px, 4.6vw, 20px); line-height: 1.3; color: var(--ink); }
+  .facts dd small { display: block; margin-top: 3px; font-family: var(--sans); font-weight: 400; font-size: 14px; line-height: 1.4; color: #5a5246; }
+
+  .perks { margin-top: 26px !important; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px;
+    font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .24em; font-size: 10.5px; color: var(--ink); }
+  .perks .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-gold); }
 
   /* the programme card: the black companion to the ivory invitation, same width, same double frame */
   .suite { display: grid; gap: 28px; justify-items: center; }
@@ -236,8 +243,10 @@
     .evening time { font-size: 20px; }
     .hero .sub span { margin: 0 .5em; }
     .caps { letter-spacing: .26em; }
-    .card .dress .nw { display: block; }
-    .card .dress .sep { display: none; }
+    .facts > div { grid-template-columns: 62px minmax(0, 1fr); gap: 14px; }
+    .perks .dot { display: none; }
+    .perks { flex-direction: column; gap: 6px; }
+    .card h2 { white-space: normal; }
   }
 
   /* ---------- the opening: the mark, the request, then the doors ---------- */
@@ -344,18 +353,18 @@
 <main class="wrap">
   <div class="suite">
     <article class="card" aria-label="Invitation">
-      <span class="bv" aria-label="Betstamp Ventures"><span class="bv-b">Betstamp</span><span class="bv-rule"></span><span class="bv-v">Ventures</span></span>
-      <p class="req">Requests The Pleasure Of Your Company</p>
-      <p class="at">At Our Holiday Party</p>
-      <h2>Casino Night</h2>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="when">Friday, The Eleventh Of December</p>
-      <p class="when">Doors At Half Past Six</p>
-      <p class="where">The Office &#183; 370 King Street West &#183; Toronto</p>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="dress caps"><span class="nw">Cocktail Attire</span><span class="sep"> &#183; </span><span class="nw">Black Tie Optional</span></p>
-      <p class="open">Open Bar And Food All Night</p>
-      <p class="plus">Plus-Ones Welcome</p>
+      <header class="lh"><span class="bv" aria-label="Betstamp Ventures"><span class="bv-b">Betstamp</span><span class="bv-rule"></span><span class="bv-v">Ventures</span></span></header>
+      <div class="cbody">
+        <p class="req">Requests The Pleasure Of Your Company</p>
+        <p class="occasion caps">At Our Holiday Party</p>
+        <h2>Casino Night</h2>
+        <dl class="facts">
+          <div><dt>When</dt><dd>Friday, December 11<small>Doors At 6:30 PM</small></dd></div>
+          <div><dt>Where</dt><dd>The Office<small>370 King Street West, Toronto</small></dd></div>
+          <div><dt>Dress</dt><dd>Cocktail Attire<small>Black Tie Optional</small></dd></div>
+        </dl>
+        <p class="perks"><span>Open Bar &amp; Food All Night</span><span class="dot" aria-hidden="true"></span><span>Plus-Ones Welcome</span></p>
+      </div>
     </article>
 
     <article class="programme" aria-label="The evening">
